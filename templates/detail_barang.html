@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}
+Detail Barang - MyInventory
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>
+            Detail Barang
+        </h1>
+
+        <p>
+            Informasi lengkap barang.
+        </p>
+
+    </div>
+
+
+    <div class="action-buttons">
+
+        <a
+            href="{{ url_for('edit_barang', barang_id=barang.id) }}"
+            class="button primary"
+        >
+            Edit
+        </a>
+
+        <form
+            method="POST"
+            action="{{ url_for('hapus_barang', barang_id=barang.id) }}"
+            onsubmit="return confirmDelete('{{ barang.nama_barang }}')"
+        >
+
+            <button
+                type="submit"
+                class="button danger"
+            >
+                Hapus
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div class="detail-grid">
+
+    <div class="section-card detail-photo">
+
+        {% if barang.foto %}
+
+            <img
+                src="{{ url_for('uploaded_file', filename=barang.foto) }}"
+                alt="{{ barang.nama_barang }}"
+                class="detail-image"
+            >
+
+        {% else %}
+
+            <div class="detail-placeholder">
+                📦
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="section-card">
+
+        <h2>
+            {{ barang.nama_barang }}
+        </h2>
+
+
+        <div class="detail-list">
+
+            <div>
+
+                <span>
+                    Kategori
+                </span>
+
+                <strong>
+                    {{ barang.kategori }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Jumlah
+                </span>
+
+                <strong>
+                    {{ barang.jumlah }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Harga Satuan
+                </span>
+
+                <strong>
+                    Rp {{ "{:,.0f}".format(barang.harga).replace(",", ".") }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Total Nilai
+                </span>
+
+                <strong>
+                    Rp {{ "{:,.0f}".format(barang.harga * barang.jumlah).replace(",", ".") }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Kondisi
+                </span>
+
+                <strong>
+
+                    <span
+                        class="badge {{ barang.kondisi|lower|replace(' ', '-') }}"
+                    >
+                        {{ barang.kondisi }}
+                    </span>
+
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Lokasi
+                </span>
+
+                <strong>
+                    {{ barang.lokasi or "-" }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Catatan
+                </span>
+
+                <strong>
+                    {{ barang.catatan or "-" }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="section-card">
+
+    <a
+        href="{{ url_for('barang') }}"
+        class="button"
+    >
+        ← Kembali ke Barang
+    </a>
+
+</div>
+
+{% endblock %}

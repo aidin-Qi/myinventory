@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login - MyInventory
+{% endblock %}
+
+
+{% block content %}
+
+<div class="auth-card">
+
+    <div class="auth-logo">
+        📦
+    </div>
+
+    <h1>MyInventory</h1>
+
+    <p class="auth-subtitle">
+        Kelola barangmu dengan lebih rapi.
+    </p>
+
+
+    <form
+        method="POST"
+        class="form"
+    >
+
+        <label>
+            Email
+        </label>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="contoh@email.com"
+            required
+        >
+
+
+        <label>
+            Password
+        </label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Masukkan password"
+            required
+        >
+
+
+        <button
+            type="submit"
+            class="button primary full"
+        >
+            Login
+        </button>
+
+    </form>
+
+
+    <p class="auth-footer">
+        Belum punya akun?
+
+        <a href="{{ url_for('register') }}">
+            Daftar sekarang
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

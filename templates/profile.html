@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profil - MyInventory
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>
+            Profil
+        </h1>
+
+        <p>
+            Kelola informasi akunmu.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="section-card profile-card">
+
+    <div class="profile-avatar">
+        {{ current_user.nama[0]|upper }}
+    </div>
+
+
+    <h2>
+        {{ current_user.nama }}
+    </h2>
+
+    <p class="muted">
+        {{ current_user.email }}
+    </p>
+
+
+    <form
+        method="POST"
+        class="form profile-form"
+    >
+
+        <label>
+            Nama
+        </label>
+
+        <input
+            type="text"
+            name="nama"
+            value="{{ current_user.nama }}"
+            required
+        >
+
+
+        <label>
+            Email
+        </label>
+
+        <input
+            type="email"
+            value="{{ current_user.email }}"
+            disabled
+        >
+
+
+        <button
+            type="submit"
+            class="button primary"
+        >
+            Simpan Perubahan
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

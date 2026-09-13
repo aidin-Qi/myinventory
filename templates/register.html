@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}
+Daftar - MyInventory
+{% endblock %}
+
+
+{% block content %}
+
+<div class="auth-card">
+
+    <div class="auth-logo">
+        📦
+    </div>
+
+    <h1>Buat Akun</h1>
+
+    <p class="auth-subtitle">
+        Mulai kelola inventaris pribadi kamu.
+    </p>
+
+
+    <form
+        method="POST"
+        class="form"
+    >
+
+        <label>
+            Nama
+        </label>
+
+        <input
+            type="text"
+            name="nama"
+            placeholder="Nama kamu"
+            required
+        >
+
+
+        <label>
+            Email
+        </label>
+
+        <input
+            type="email"
+            name="email"
+            placeholder="contoh@email.com"
+            required
+        >
+
+
+        <label>
+            Password
+        </label>
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Minimal 6 karakter"
+            minlength="6"
+            required
+        >
+
+
+        <label>
+            Konfirmasi Password
+        </label>
+
+        <input
+            type="password"
+            name="konfirmasi"
+            placeholder="Ulangi password"
+            minlength="6"
+            required
+        >
+
+
+        <button
+            type="submit"
+            class="button primary full"
+        >
+            Daftar
+        </button>
+
+    </form>
+
+
+    <p class="auth-footer">
+
+        Sudah punya akun?
+
+        <a href="{{ url_for('login') }}">
+            Login
+        </a>
+
+    </p>
+
+</div>
+
+{% endblock %}

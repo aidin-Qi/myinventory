@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ mode }} Barang - MyInventory
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>
+            {{ mode }} Barang
+        </h1>
+
+        <p>
+            Isi informasi barang dengan lengkap.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="section-card form-card">
+
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+        class="form"
+    >
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Nama Barang *
+                </label>
+
+                <input
+                    type="text"
+                    name="nama_barang"
+                    value="{{ barang.nama_barang if barang else '' }}"
+                    placeholder="Contoh: Laptop Lenovo T490"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Kategori *
+                </label>
+
+                <input
+                    type="text"
+                    name="kategori"
+                    value="{{ barang.kategori if barang else '' }}"
+                    placeholder="Contoh: Elektronik"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Jumlah *
+                </label>
+
+                <input
+                    type="number"
+                    name="jumlah"
+                    min="1"
+                    value="{{ barang.jumlah if barang else 1 }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Harga Satuan *
+                </label>
+
+                <input
+                    type="number"
+                    name="harga"
+                    min="0"
+                    step="1000"
+                    value="{{ barang.harga if barang else 0 }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Kondisi *
+                </label>
+
+                <select
+                    name="kondisi"
+                    required
+                >
+
+                    <option
+                        value="Baik"
+                        {% if not barang or barang.kondisi == "Baik" %}selected{% endif %}
+                    >
+                        Baik
+                    </option>
+
+                    <option
+                        value="Perlu Perbaikan"
+                        {% if barang and barang.kondisi == "Perlu Perbaikan" %}selected{% endif %}
+                    >
+                        Perlu Perbaikan
+                    </option>
+
+                    <option
+                        value="Rusak"
+                        {% if barang and barang.kondisi == "Rusak" %}selected{% endif %}
+                    >
+                        Rusak
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Lokasi
+                </label>
+
+                <input
+                    type="text"
+                    name="lokasi"
+                    value="{{ barang.lokasi if barang else '' }}"
+                    placeholder="Contoh: Kamar"
+                >
+
+            </div>
+
+
+            <div class="form-group full-width">
+
+                <label>
+                    Catatan
+                </label>
+
+                <textarea
+                    name="catatan"
+                    rows="5"
+                    placeholder="Catatan tambahan..."
+                >{{ barang.catatan if barang else '' }}</textarea>
+
+            </div>
+
+
+            <div class="form-group full-width">
+
+                <label>
+                    Foto Barang
+                </label>
+
+                <input
+                    type="file"
+                    name="foto"
+                    accept=".jpg,.jpeg,.png,.gif,.webp"
+                >
+
+                <small>
+                    Maksimal 4 MB.
+                </small>
+
+            </div>
+
+
+            {% if barang and barang.foto %}
+
+            <div class="current-photo">
+
+                <p>
+                    Foto saat ini:
+                </p>
+
+                <img
+                    src="{{ url_for('uploaded_file', filename=barang.foto) }}"
+                    alt="{{ barang.nama_barang }}"
+                    class="preview-image"
+                >
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <a
+                href="{{ url_for('barang') }}"
+                class="button"
+            >
+                Batal
+            </a>
+
+            <button
+                type="submit"
+                class="button primary"
+            >
+                Simpan
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}MyInventory{% endblock %}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    {% if current_user.is_authenticated %}
+
+    <header class="topbar">
+
+        <div class="brand">
+            MyInventory
+        </div>
+
+        <button
+            class="menu-button"
+            onclick="toggleSidebar()"
+        >
+            ☰
+        </button>
+
+        <div class="user-info">
+            {{ current_user.nama }}
+        </div>
+
+    </header>
+
+    <div class="layout">
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+        >
+
+            <nav>
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="nav-link"
+                >
+                    🏠 Dashboard
+                </a>
+
+                <a
+                    href="{{ url_for('barang') }}"
+                    class="nav-link"
+                >
+                    📦 Barang
+                </a>
+
+                <a
+                    href="{{ url_for('tambah_barang') }}"
+                    class="nav-link"
+                >
+                    ➕ Tambah Barang
+                </a>
+
+                <a
+                    href="{{ url_for('profile') }}"
+                    class="nav-link"
+                >
+                    👤 Profil
+                </a>
+
+                <a
+                    href="{{ url_for('logout') }}"
+                    class="nav-link logout-link"
+                >
+                    🚪 Logout
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+    {% else %}
+
+        <main class="auth-page">
+
+    {% endif %}
+
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div class="flash-container">
+
+                        {% for category, message in messages %}
+
+                            <div class="flash {{ category }}">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+            {% block content %}
+
+            {% endblock %}
+
+
+        </main>
+
+    {% if current_user.is_authenticated %}
+
+        </div>
+
+    {% endif %}
+
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+</body>
+</html>

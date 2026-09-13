@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard - MyInventory
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+        <h1>Dashboard</h1>
+
+        <p>
+            Selamat datang, {{ current_user.nama }}.
+        </p>
+    </div>
+
+    <a
+        href="{{ url_for('tambah_barang') }}"
+        class="button primary"
+    >
+        + Tambah Barang
+    </a>
+
+</div>
+
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            📦
+        </div>
+
+        <div>
+            <span>Total Barang</span>
+
+            <strong>
+                {{ total_barang }}
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            💰
+        </div>
+
+        <div>
+
+            <span>Total Nilai</span>
+
+            <strong>
+                Rp {{ "{:,.0f}".format(total_nilai).replace(",", ".") }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🟢
+        </div>
+
+        <div>
+
+            <span>Kondisi Baik</span>
+
+            <strong>
+                {{ kondisi_baik }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🟡
+        </div>
+
+        <div>
+
+            <span>Perlu Perbaikan</span>
+
+            <strong>
+                {{ kondisi_perbaikan }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            🔴
+        </div>
+
+        <div>
+
+            <span>Rusak</span>
+
+            <strong>
+                {{ kondisi_rusak }}
+            </strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="section-card">
+
+    <div class="section-header">
+
+        <h2>
+            Barang Terbaru
+        </h2>
+
+        <a href="{{ url_for('barang') }}">
+            Lihat semua
+        </a>
+
+    </div>
+
+
+    {% if barang_terbaru %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Barang
+                        </th>
+
+                        <th>
+                            Kategori
+                        </th>
+
+                        <th>
+                            Jumlah
+                        </th>
+
+                        <th>
+                            Kondisi
+                        </th>
+
+                        <th>
+                            Aksi
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for item in barang_terbaru %}
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                {{ item.nama_barang }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ item.kategori }}
+                        </td>
+
+                        <td>
+                            {{ item.jumlah }}
+                        </td>
+
+                        <td>
+
+                            <span
+                                class="badge {{ item.kondisi|lower|replace(' ', '-') }}"
+                            >
+                                {{ item.kondisi }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('detail_barang', barang_id=item.id) }}"
+                                class="button small"
+                            >
+                                Detail
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div>
+                📦
+            </div>
+
+            <h3>
+                Belum ada barang
+            </h3>
+
+            <p>
+                Tambahkan barang pertama kamu.
+            </p>
+
+            <a
+                href="{{ url_for('tambah_barang') }}"
+                class="button primary"
+            >
+                Tambah Barang
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block title %}
+Barang - MyInventory
+{% endblock %}
+
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>
+            Barang Saya
+        </h1>
+
+        <p>
+            Kelola semua barang milikmu.
+        </p>
+
+    </div>
+
+
+    <a
+        href="{{ url_for('tambah_barang') }}"
+        class="button primary"
+    >
+        + Tambah Barang
+    </a>
+
+</div>
+
+
+<div class="section-card">
+
+    <form
+        method="GET"
+        class="search-form"
+    >
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Cari barang, kategori, atau lokasi..."
+            value="{{ search }}"
+        >
+
+
+        <select name="kondisi">
+
+            <option value="">
+                Semua kondisi
+            </option>
+
+            <option
+                value="Baik"
+                {% if kondisi_filter == "Baik" %}selected{% endif %}
+            >
+                Baik
+            </option>
+
+            <option
+                value="Perlu Perbaikan"
+                {% if kondisi_filter == "Perlu Perbaikan" %}selected{% endif %}
+            >
+                Perlu Perbaikan
+            </option>
+
+            <option
+                value="Rusak"
+                {% if kondisi_filter == "Rusak" %}selected{% endif %}
+            >
+                Rusak
+            </option>
+
+        </select>
+
+
+        <button
+            type="submit"
+            class="button primary"
+        >
+            Cari
+        </button>
+
+
+        <a
+            href="{{ url_for('barang') }}"
+            class="button"
+        >
+            Reset
+        </a>
+
+    </form>
+
+</div>
+
+
+<div class="section-card">
+
+    {% if daftar_barang %}
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Barang
+                    </th>
+
+                    <th>
+                        Kategori
+                    </th>
+
+                    <th>
+                        Jumlah
+                    </th>
+
+                    <th>
+                        Harga
+                    </th>
+
+                    <th>
+                        Kondisi
+                    </th>
+
+                    <th>
+                        Lokasi
+                    </th>
+
+                    <th>
+                        Aksi
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for item in daftar_barang %}
+
+                <tr>
+
+                    <td>
+
+                        <div class="item-cell">
+
+                            {% if item.foto %}
+
+                                <img
+                                    src="{{ url_for('uploaded_file', filename=item.foto) }}"
+                                    alt="{{ item.nama_barang }}"
+                                    class="item-thumb"
+                                >
+
+                            {% else %}
+
+                                <div class="item-thumb placeholder">
+                                    📦
+                                </div>
+
+                            {% endif %}
+
+
+                            <strong>
+                                {{ item.nama_barang }}
+                            </strong>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+                        {{ item.kategori }}
+                    </td>
+
+
+                    <td>
+                        {{ item.jumlah }}
+                    </td>
+
+
+                    <td>
+                        Rp {{ "{:,.0f}".format(item.harga).replace(",", ".") }}
+                    </td>
+
+
+                    <td>
+
+                        <span
+                            class="badge {{ item.kondisi|lower|replace(' ', '-') }}"
+                        >
+                            {{ item.kondisi }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+                        {{ item.lokasi or "-" }}
+                    </td>
+
+
+                    <td>
+
+                        <div class="action-buttons">
+
+                            <a
+                                href="{{ url_for('detail_barang', barang_id=item.id) }}"
+                                class="button small"
+                            >
+                                Detail
+                            </a>
+
+                            <a
+                                href="{{ url_for('edit_barang', barang_id=item.id) }}"
+                                class="button small"
+                            >
+                                Edit
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('hapus_barang', barang_id=item.id) }}"
+                                onsubmit="return confirmDelete('{{ item.nama_barang }}')"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="button small danger"
+                                >
+                                    Hapus
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div>
+            🔍
+        </div>
+
+        <h3>
+            Barang tidak ditemukan
+        </h3>
+
+        <p>
+            Coba ubah kata pencarian atau filter.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
