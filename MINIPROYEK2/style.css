@@ -1,0 +1,337 @@
+/* Reset sederhana & font dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333333;
+  background-color: #ffffff;
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header & Navbar */
+.header {
+  background-color: #7a1c1c; /* Merah marun */
+  color: #ffffff;
+  padding: 14px 0;
+  border-bottom: 3px solid #d4af37; /* Emas */
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.logo {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 6px;
+  background-color: #faf3e8; /* Cream */
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #faf3e8;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.nav-links a:hover {
+  color: #d4af37; /* Emas */
+}
+
+.btn-pesanan {
+  background-color: #d4af37; /* Emas */
+  color: #7a1c1c;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+.btn-pesanan:hover {
+  background-color: #faf3e8;
+}
+
+/* Hero / Home */
+.hero {
+  background-color: #7a1c1c;
+  background-image: linear-gradient(rgba(122, 28, 28, 0.78), rgba(122, 28, 28, 0.78)), url("images/bg-home.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  text-align: center;
+  padding: 90px 20px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+  color: #d4af37; /* Emas */
+}
+
+.hero .tagline {
+  font-size: 20px;
+  margin-bottom: 14px;
+  color: #faf3e8; /* Cream */
+}
+
+.hero .deskripsi {
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+/* Section Umum */
+.section {
+  padding: 60px 0;
+  background-color: #ffffff;
+}
+
+.section-cream {
+  background-color: #faf3e8; /* Cream */
+}
+
+.section-title {
+  font-size: 26px;
+  color: #7a1c1c; /* Merah marun */
+  margin-bottom: 24px;
+  border-left: 4px solid #d4af37;
+  padding-left: 10px;
+}
+
+/* Kategori (4 kotak sejajar) */
+.kategori-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.kategori-item {
+  text-align: center;
+}
+
+.kategori-item img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background-color: #faf3e8;
+  border: 2px solid #d4af37;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.kategori-item p {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #7a1c1c;
+}
+
+/* Katalog (2x2 sub-kategori, masing-masing 3 card) */
+.katalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.katalog-kelompok h3 {
+  font-size: 18px;
+  color: #7a1c1c;
+  margin-bottom: 12px;
+}
+
+.produk-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.produk-card {
+  background-color: #ffffff;
+  border: 1px solid #e5d8c0;
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+}
+
+.produk-card:hover {
+  border-color: #d4af37;
+}
+
+.produk-card img {
+  width: 100%;
+  height: 95px;
+  object-fit: cover;
+  background-color: #f3e9d8;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.produk-nama {
+  font-size: 13px;
+  font-weight: bold;
+  color: #333333;
+}
+
+.produk-harga {
+  font-size: 12px;
+  color: #7a1c1c;
+  margin-top: 2px;
+}
+
+/* Ulasan (3 card sejajar) */
+.ulasan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ulasan-item {
+  text-align: center;
+}
+
+.ulasan-card {
+  background-color: #faf3e8;
+  border: 1px solid #d4af37;
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.ulasan-card img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid #7a1c1c;
+  margin: 0 auto 10px auto;
+  display: block;
+}
+
+.bintang {
+  display: block;
+  color: #d4af37;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.review-text {
+  font-size: 14px;
+  color: #444444;
+}
+
+.pengguna {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #7a1c1c;
+  font-size: 14px;
+}
+
+/* Kontak */
+.kontak-list p {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.kontak-label {
+  font-weight: bold;
+  color: #7a1c1c;
+}
+
+/* Form Pesanan (2 kolom) */
+.pesanan-form {
+  display: flex;
+  gap: 30px;
+  background-color: #faf3e8;
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid #d4af37;
+}
+
+.form-kiri,
+.form-kanan {
+  flex: 1;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.pesanan-form p {
+  font-size: 14px;
+  font-weight: bold;
+  color: #7a1c1c;
+  margin-bottom: 6px;
+}
+
+.pesanan-form input,
+.pesanan-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  background-color: #ffffff;
+}
+
+.pesanan-form textarea {
+  height: 195px;
+  margin-bottom: 14px;
+}
+
+.btn-kirim {
+  background-color: #7a1c1c;
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-kirim:hover {
+  background-color: #5c1313;
+}
+
+/* Footer */
+.footer {
+  background-color: #7a1c1c;
+  color: #faf3e8;
+  text-align: center;
+  padding: 20px 0;
+  border-top: 3px solid #d4af37;
+  font-size: 14px;
+}
